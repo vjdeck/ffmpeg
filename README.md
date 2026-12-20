@@ -66,7 +66,9 @@ otool -D out/FFmpeg-$v-arm64/lib/libavcodec.dylib    # @rpath/libavcodec.dylib
 otool -L out/FFmpeg-$v-arm64/lib/libavcodec.dylib    # no Homebrew libdav1d.dylib
 DYLD_LIBRARY_PATH="$PWD/out/FFmpeg-$v-arm64/lib" \
   out/FFmpeg-$v-arm64/bin/ffmpeg -hide_banner -decoders | grep libdav1d
-lipo -archs out/FFmpeg-$v-x86_64/lib/*.dylib out/FFmpeg-$v-x86_64/bin/ffmpeg
+for f in out/FFmpeg-$v-x86_64/lib/*.dylib out/FFmpeg-$v-x86_64/bin/ffmpeg; do
+  echo "$(lipo -archs "$f") $f"                     # x86_64 only
+done
 arch -x86_64 -e DYLD_LIBRARY_PATH="$PWD/out/FFmpeg-$v-x86_64/lib" \
   out/FFmpeg-$v-x86_64/bin/ffmpeg -hide_banner -decoders | grep libdav1d
 ```
@@ -87,8 +89,9 @@ removes the directory afterward. `--path-only` checks only the build path guard.
    gh release create v9.1-r2 out/FFmpeg-9.1-arm64.zip out/FFmpeg-9.1-x86_64.zip \
      -R vjdeck/ffmpeg --target main --title v9.1-r2 --notes "..."
    ```
-4. In VJDeck, update the tag and both SHA-256 values in `scripts/fetch-ffmpeg.sh`, plus the
-   version in the license notices and credits if FFmpeg or dav1d changed.
+4. In VJDeck, update `FFMPEG_RELEASE` and both SHA-256 values in `scripts/fetch-ffmpeg.sh`. The
+   script reads the FFmpeg version (and so the zip names) from the tag. If FFmpeg or dav1d
+   changed, also update the version in the license notices and credits.
 
 ## License
 
