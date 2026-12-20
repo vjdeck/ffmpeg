@@ -1,0 +1,14 @@
+name: Source pins
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  sources:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify FFmpeg and dav1d source pins
+        run: tests/build-ffmpeg-source-tests.sh
