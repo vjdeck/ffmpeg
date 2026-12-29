@@ -22,6 +22,9 @@ commits pin their SHA-256.
 `v9.1-r1` packages the binaries previously committed to the VJDeck repository, built by
 `scripts/build-ffmpeg.sh` with the configuration below.
 
+`v9.1-r2` adds the uncompressed (PCM) audio decoders beyond 16-bit integer and 32-bit float
+little-endian: 8, 24 and 32-bit integer, 64-bit float, and the big-endian forms.
+
 ## What is built
 
 - FFmpeg 9.1 shared libraries: libavcodec, libavformat, libavfilter, libavutil, libswresample,
